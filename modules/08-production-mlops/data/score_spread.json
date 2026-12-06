@@ -1,0 +1,49 @@
+{
+ "_what": "Similarity scores of the person edges of the course graph, split by what the employer field says about the two records, with one real edge from each group.",
+ "_why": "EWS is the width of the mixture of these three. When the employer field stops arriving, edges move from the first group to the third \u2014 and the mixture widens with nothing else having changed.",
+ "_measured": "2026-12-03, on the kgtp graph.",
+ "groups": [
+  {
+   "group": "both name the same employer",
+   "edges": 93141,
+   "mean": 0.9961,
+   "std": 0.0256,
+   "lo": 0.6957,
+   "hi": 1.0,
+   "example": {
+    "a": "Pearl Sherman",
+    "b": "Pearl Sherman",
+    "score": 1.0,
+    "why": "the same name, filed twice at one business"
+   }
+  },
+  {
+   "group": "they name different employers",
+   "edges": 571691,
+   "mean": 0.9188,
+   "std": 0.1051,
+   "lo": 0.6957,
+   "hi": 1.0,
+   "example": {
+    "a": "Norman Diaz",
+    "b": "Norman Dial",
+    "score": 0.875,
+    "why": "one letter apart, two businesses"
+   }
+  },
+  {
+   "group": "the employer is missing",
+   "edges": 49226,
+   "mean": 0.8912,
+   "std": 0.1061,
+   "lo": 0.6957,
+   "hi": 1.0,
+   "example": {
+    "a": "John D Sullivan",
+    "b": "John Suuivan",
+    "score": 0.737,
+    "why": "a typo, and nothing to check it against"
+   }
+  }
+ ]
+}

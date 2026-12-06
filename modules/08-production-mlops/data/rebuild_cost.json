@@ -1,0 +1,33 @@
+{
+ "_what": "What it costs to resolve the persons of the course graph, once, from nothing: reading the records in, then the three steps of the resolution itself.",
+ "_how": "tools/chicago/build.py run against an empty scratch database on the same server, so the clock is honest and the course graph is never touched. Apple M4 Max, 36 GB. Step boundaries read from the run log.",
+ "_measured": "2026-12-03, one run. Every number here was timed; nothing is projected.",
+ "_scope": "The person path only. Resolving the organisations costs more again, and its last step was interrupted, so it is left out rather than shown as an estimate.",
+ "records": 372585,
+ "steps": [
+  {
+   "step": "reading the records in",
+   "seconds": 26,
+   "kind": "load",
+   "what": "owners (21 s) and the city payroll (5 s)"
+  },
+  {
+   "step": "comparing the records",
+   "seconds": 772,
+   "kind": "resolve",
+   "what": "every record against every candidate, writing IS_SIMILAR_TO"
+  },
+  {
+   "step": "grouping the similar ones",
+   "seconds": 4,
+   "kind": "resolve",
+   "what": "WCC (1 s), then Louvain (3 s)"
+  },
+  {
+   "step": "writing the persons back",
+   "seconds": 10,
+   "kind": "resolve",
+   "what": "the Person nodes, their edges, their canonical names"
+  }
+ ]
+}

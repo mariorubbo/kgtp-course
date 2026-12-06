@@ -4,6 +4,11 @@ version = "0.1.0"
 description = "Knowledge Graph Training Program — Chicago procurement labs"
 requires-python = ">=3.11"
 dependencies = [
+    # Module 8 plots quality over thirty days, and it does not install torch --
+    # so matplotlib cannot live only in the `gnn` extra, where module 7 put it.
+    # An extra that a second module silently depends on is a setup that works
+    # only for whoever installed the first one.
+    "matplotlib==3.10.8",
     "pandas==3.0.6",
     "rdflib==7.6.0",
     "pyshacl==0.40.1",
@@ -104,10 +109,6 @@ agent-memory = [
 # is code a student runs, so it declares what it imports -- and numpy is in the
 # `build` extra for the same reason.
 #
-# matplotlib draws the karate club of section 1, and the two `extra-` notebooks
-# beside the lesson; every other figure in the module is an inline SVG built by
-# `pictures.py`.
-#
 # scikit-image is read and greyscale for `extra-shift-equivariance.ipynb`, which
 # convolves a photograph to show the property a convolution has and a graph
 # network has to be given. Two functions, `io.imread` and `color.rgb2gray`.
@@ -132,7 +133,6 @@ gnn = [
     "scikit-learn==1.8.0",
     "scipy==1.16.3",
     "numpy==2.3.2",
-    "matplotlib==3.10.8",
     "scikit-image==0.25.2",
 ]
 
